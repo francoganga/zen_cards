@@ -1,0 +1,120 @@
+//> link: -lraylib -lm
+
+import "raylib.h" as rl;
+import "std/vec.zc"
+import "std/string.zc"
+
+
+
+struct Card {
+    id: int,
+    name: String,
+    cost: int,
+    damage: int,
+    block: int,
+}
+
+impl Card {
+    static fn new(id: int, name: string, cost: int, damage: int = 0, block: int = 0) -> Card {
+        let card = Card {}
+
+        card.id = id
+        card.name = String::from(name)
+        card.cost = cost
+        card.damage = damage
+        card.block = block
+
+
+        return card
+    }
+}
+
+struct Entity {
+    id: int,
+    name: String,
+    hp: int,
+    block: int,
+}
+
+struct Player {
+    use Entity;
+    max_hp: int,
+    energy: int,
+    hand: Vec<Card>,
+    discard: Vec<Card>,
+    draw: Vec<Card>,
+    deck: Vec<Card>,
+}
+
+impl Entity {
+    fn new(name: string) -> Self {
+
+        return Self {
+            name: name,
+            hp: 10,
+            block: 1,
+        }
+    }
+}
+
+struct Game {
+    player: Player*,
+    enemies: Vec<Entity>,
+    cards: Vec<Card>,
+}
+
+impl Game {
+    static fn new() -> Self {
+        let player: Player* = malloc(sizeof(struct Player));
+        if !player return Game{}
+
+        let game = Game{}
+        game.player = player
+
+        player.name = String::from("player");
+        player.hp = 60;
+        player.max_hp = 70;
+        player.energy = 3;
+
+        
+        game.cards = Vec<Card>::new()
+
+        game.cards.push(Card::new(id: 1, name: "Bash", cost: 2, damage: 8))
+        game.cards.push(Card::new(id: 2, name: "Attack", cost: 1, damage: 6))
+        game.cards.push(Card::new(id: 3, name: "Defend", cost: 1, block: 5))
+
+        player.deck = Vec<Card>::new()
+
+        player.deck.push(game.cards.first())
+
+        player.deck.push(game.cards[1])
+        player.deck.push(game.cards[1])
+        player.deck.push(game.cards[1])
+        player.deck.push(game.cards[1])
+        player.deck.push(game.cards[1])
+
+        player.deck.push(game.cards[2])
+        player.deck.push(game.cards[2])
+        player.deck.push(game.cards[2])
+        player.deck.push(game.cards[2])
+
+
+
+        return game
+
+    }
+
+}
+
+
+
+
+fn main() {
+
+    let game = Game::new()
+
+
+
+
+
+}
